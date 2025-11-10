@@ -130,21 +130,6 @@ TruthGuard is a cutting-edge fake news detection system that leverages artificia
 
 Visit our [Live Demo](#) to see TruthGuard in action!
 
-### Screenshots
-
-<div align="center">
-
-#### Home Page
-![Home Page](docs/screenshots/home.png)
-
-#### Detection Interface
-![Detection Page](docs/screenshots/detection.png)
-
-#### Analysis Results
-![Results Page](docs/screenshots/results.png)
-
-</div>
-
 ### Video Demo
 
 [![TruthGuard Demo](https://img.youtube.com/vi/YOUTUBE_ID/0.jpg)](https://www.youtube.com/watch?v=YOUTUBE_ID)
@@ -162,7 +147,7 @@ Visit our [Live Demo](#) to see TruthGuard in action!
 ### Quick Start
 
 1. **Clone the repository**
-git clone https://github.com/akashvim3/truthguard.git
+git clone https://github.com/akashvim3/Fake-News-System.git
 cd truthguard
 
 2. **Open the project**
