@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Latest news, updates, and insights about fake news detection, AI technology, and media literacy from TruthGuard">
+    <meta name="keywords" content="fake news, misinformation, AI detection, blog, news verification">
+    <meta name="author" content="TruthGuard">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Blog - TruthGuard">
+    <meta property="og:description" content="Latest insights on fake news detection and AI technology">
+    <meta property="og:image" content="images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Blog - TruthGuard">
+    <meta property="twitter:description" content="Latest insights on fake news detection">
+
+    <title>Blog & News - TruthGuard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-shield-check"></i>
+                <span>TruthGuard</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="detection.html">Detection</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Blog & Insights</h1>
+            <p>Stay informed about fake news trends, AI advancements, and media literacy</p>
+        </div>
+    </section>
+
+    <!-- Blog Filter -->
+    <section class="blog-filter-section">
+        <div class="container">
+            <div class="blog-filter">
+                <button class="filter-btn active" data-category="all">All Posts</button>
+                <button class="filter-btn" data-category="technology">Technology</button>
+                <button class="filter-btn" data-category="research">Research</button>
+                <button class="filter-btn" data-category="tips">Tips & Guides</button>
+                <button class="filter-btn" data-category="news">News</button>
+            </div>
+            <div class="blog-search">
+                <i class="fas fa-search"></i>
+                <label for="blogSearch"></label><input type="text" id="blogSearch" placeholder="Search articles...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Post -->
+    <section class="featured-post-section">
+        <div class="container">
+            <div class="featured-post">
+                <div class="featured-image">
+                    <span class="featured-badge">Featured</span>
+                    <img src="assets/images/featured.jpg" alt="Featured Article" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22400%22%3E%3Crect fill=%22%23667eea%22 width=%22800%22 height=%22400%22/%3E%3Ctext fill=%22%23fff%22 font-size=%2240%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EFeatured Image%3C/text%3E%3C/svg%3E'">
+                </div>
+                <div class="featured-content">
+                    <div class="post-meta">
+                        <span class="category">Technology</span>
+                        <span class="date"><i class="far fa-calendar"></i> October 5, 2025</span>
+                        <span class="read-time"><i class="far fa-clock"></i> 8 min read</span>
+                    </div>
+                    <h2>How AI is Revolutionizing Fake News Detection in 2025</h2>
+                    <p>Discover the latest advancements in artificial intelligence and machine learning that are making fake news detection more accurate and accessible than ever before. We explore cutting-edge techniques and their real-world applications.</p>
+                    <div class="post-footer">
+                        <div class="author-info">
+                            <div class="author-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="author-details">
+                                <span class="author-name">Dr. Sarah Johnson</span>
+                                <span class="author-role">Chief AI Scientist</span>
+                            </div>
+                        </div>
+                        <a href="blog-post.html" class="btn btn-primary">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section class="blog-section">
+        <div class="container">
+            <div class="blog-grid" id="blogGrid">
+                <!-- Blog Post 1 -->
+                <article class="blog-card" data-category="research">
+                    <div class="blog-image">
+                        <img src="assets/images/post1.jpg" alt="Research Study" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22250%22%3E%3Crect fill=%22%23764ba2%22 width=%22400%22 height=%22250%22/%3E%3Ctext fill=%22%23fff%22 font-size=%2224%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EResearch%3C/text%3E%3C/svg%3E'">
+                        <span class="blog-category">Research</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Oct 3, 2025</span>
+                            <span><i class="far fa-clock"></i> 6 min</span>
+                        </div>
+                        <h3>Understanding the Psychology Behind Fake News Sharing</h3>
+                        <p>A comprehensive study on why people share misinformation and how cognitive biases influence our perception of truth online.</p>
+                        <div class="blog-footer">
+                            <div class="blog-author">
+                                <i class="fas fa-user"></i> Emily Rodriguez
+                            </div>
+                            <a href="blog-post.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Post 2 -->
+                <article class="blog-card" data-category="tips">
+                    <div class="blog-image">
+                        <img src="assets/images/post2.jpg" alt="Tips Guide" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22250%22%3E%3Crect fill=%22%23f093fb%22 width=%22400%22 height=%22250%22/%3E%3Ctext fill=%22%23fff%22 font-size=%2224%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3ETips%3C/text%3E%3C/svg%3E'">
+                        <span class="blog-category">Tips</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Oct 1, 2025</span>
+                            <span><i class="far fa-clock"></i> 5 min</span>
+                        </div>
+                        <h3>10 Red Flags to Spot Fake News Articles</h3>
+                        <p>Learn the most common indicators of fake news and how to quickly verify information before sharing it with others.</p>
+                        <div class="blog-footer">
+                            <div class="blog-author">
+                                <i class="fas fa-user"></i> Michael Chen
+                            </div>
+                            <a href="blog-post.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Post 3 -->
+                <article class="blog-card" data-category="technology">
+                    <div class="blog-image">
+                        <img src="assets/images/post3.jpg" alt="Technology" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22250%22%3E%3Crect fill=%22%2310b981%22 width=%22400%22 height=%22250%22/%3E%3Ctext fill=%22%23fff%22 font-size=%2224%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3ETechnology%3C/text%3E%3C/svg%3E'">
+                        <span class="blog-category">Technology</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Sep 28, 2025</span>
+                            <span><i class="far fa-clock"></i> 7 min</span>
+                        </div>
+                        <h3>Deep Learning Models for Text Classification</h3>
+                        <p>Exploring the technical architecture behind modern fake news detection systems using neural networks and NLP.</p>
+                        <div class="blog-footer">
+                            <div class="blog-author">
+                                <i class="fas fa-user"></i> David Kim
+                            </div>
+                            <a href="blog-post.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Post 4 -->
+                <article class="blog-card" data-category="news">
+                    <div class="blog-image">
+                        <img src="assets/images/post4.jpg" alt="News" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22250%22%3E%3Crect fill=%22%23f59e0b%22 width=%22400%22 height=%22250%22/%3E%3Ctext fill=%22%23fff%22 font-size=%2224%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3ENews%3C/text%3E%3C/svg%3E'">
+                        <span class="blog-category">News</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Sep 25, 2025</span>
+                            <span><i class="far fa-clock"></i> 4 min</span>
+                        </div>
+                        <h3>TruthGuard Reaches 1 Million Users Milestone</h3>
+                        <p>Celebrating our community's growth and the collective effort in fighting misinformation worldwide.</p>
+                        <div class="blog-footer">
+                            <div class="blog-author">
+                                <i class="fas fa-user"></i> TruthGuard Team
+                            </div>
+                            <a href="blog-post.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Post 5 -->
+                <article class="blog-card" data-category="tips">
+                    <div class="blog-image">
+                        <img src="assets/images/post5.jpg" alt="Media Literacy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22250%22%3E%3Crect fill=%22%233b82f6%22 width=%22400%22 height=%22250%22/%3E%3Ctext fill=%22%23fff%22 font-size=%2224%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EMedia Literacy%3C/text%3E%3C/svg%3E'">
+                        <span class="blog-category">Tips</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Sep 22, 2025</span>
+                            <span><i class="far fa-clock"></i> 6 min</span>
+                        </div>
+                        <h3>Teaching Media Literacy to Students</h3>
+                        <p>Essential strategies for educators to help students become critical consumers of digital information.</p>
+                        <div class="blog-footer">
+                            <div class="blog-author">
+                                <i class="fas fa-user"></i> Prof. James Wilson
+                            </div>
+                            <a href="blog-post.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Post 6 -->
+                <article class="blog-card" data-category="research">
+                    <div class="blog-image">
+                        <img src="assets/images/post6.jpg" alt="Case Study" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22250%22%3E%3Crect fill=%22%23ef4444%22 width=%22400%22 height=%22250%22/%3E%3Ctext fill=%22%23fff%22 font-size=%2224%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3ECase Study%3C/text%3E%3C/svg%3E'">
+                        <span class="blog-category">Research</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Sep 18, 2025</span>
+                            <span><i class="far fa-clock"></i> 9 min</span>
+                        </div>
+                        <h3>Case Study: Viral Misinformation During Elections</h3>
+                        <p>Analyzing how false information spreads during political campaigns and strategies to combat it effectively.</p>
+                        <div class="blog-footer">
+                            <div class="blog-author">
+                                <i class="fas fa-user"></i> Dr. Sarah Johnson
+                            </div>
+                            <a href="blog-post.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+                <div class="pagination-numbers">
+                    <button class="page-number active">1</button>
+                    <button class="page-number">2</button>
+                    <button class="page-number">3</button>
+                    <span>...</span>
+                    <button class="page-number">10</button>
+                </div>
+                <button class="pagination-btn">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-box">
+                <div class="newsletter-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Get the latest insights on fake news detection, AI technology, and media literacy delivered to your inbox</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <label>
+                        <input type="email" placeholder="Enter your email address" required>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+                <p class="newsletter-note">We respect your privacy. Unsubscribe at any time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-shield-check"></i>
+                        <span>TruthGuard</span>
+                    </div>
+                    <p>Advanced AI-powered platform dedicated to fighting misinformation and promoting truth in journalism.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="detection.html">Detection</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="documentation.html">Documentation</a></li>
+                        <li><a href="api.html">API Access</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="cookies.html">Cookie Policy</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TruthGuard. All rights reserved. | Powered by Advanced Technology</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/blog.js"></script>
+</body>
+</html>

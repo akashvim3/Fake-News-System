@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Detection - TruthGuard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-shield-check"></i>
+                <span>TruthGuard</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="detection.html" class="active">Detection</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Detection Section -->
+    <section class="detection-section">
+        <div class="container">
+            <div class="detection-header">
+                <h1>Fake News Detection</h1>
+                <p>Analyze news articles for authenticity using advanced AI algorithms</p>
+            </div>
+
+            <div class="detection-container">
+                <div class="input-section">
+                    <div class="input-tabs">
+                        <button class="tab-btn active" data-tab="text">
+                            <i class="fas fa-file-text"></i> Text Input
+                        </button>
+                        <button class="tab-btn" data-tab="url">
+                            <i class="fas fa-link"></i> URL Input
+                        </button>
+                    </div>
+
+                    <div class="tab-content active" id="text-tab">
+                        <div class="input-group">
+                            <label for="newsTitle">News Headline</label>
+                            <input type="text" id="newsTitle" placeholder="Enter the news headline..." class="input-field">
+                        </div>
+                        <div class="input-group">
+                            <label for="newsContent">News Content</label>
+                            <textarea id="newsContent" rows="8" placeholder="Paste the full news article content here..." class="input-field"></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label for="newsSource">Source (Optional)</label>
+                            <input type="text" id="newsSource" placeholder="e.g., CNN, BBC, Reuters..." class="input-field">
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="url-tab">
+                        <div class="input-group">
+                            <label for="newsUrl">News Article URL</label>
+                            <input type="url" id="newsUrl" placeholder="https://example.com/news-article" class="input-field">
+                        </div>
+                        <div class="url-preview" id="urlPreview">
+                            <p class="preview-placeholder">URL preview will appear here...</p>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-analyze" id="analyzeBtn">
+                        <i class="fas fa-search"></i> Analyze News
+                    </button>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section" id="resultsSection" style="display: none;">
+                    <div class="results-header">
+                        <h2>Analysis Results</h2>
+                        <button class="btn btn-secondary btn-small" id="newAnalysis">
+                            <i class="fas fa-redo"></i> New Analysis
+                        </button>
+                    </div>
+
+                    <!-- Credibility Score -->
+                    <div class="credibility-score">
+                        <div class="score-circle" id="scoreCircle">
+                            <svg width="200" height="200">
+                                <circle cx="100" cy="100" r="90" fill="none" stroke="#e0e0e0" stroke-width="12"/>
+                                <circle id="scoreProgress" cx="100" cy="100" r="90" fill="none" stroke-width="12"
+                                        stroke-dasharray="565.48" stroke-dashoffset="565.48"
+                                        transform="rotate(-90 100 100)"/>
+                            </svg>
+                            <div class="score-text">
+                                <span class="score-value" id="scoreValue">0</span>
+                                <span class="score-label">Credibility Score</span>
+                            </div>
+                        </div>
+                        <div class="score-verdict" id="scoreVerdict">
+                            <i class="fas fa-check-circle"></i>
+                            <h3 id="verdictText">Analyzing...</h3>
+                            <p id="verdictDesc">Please wait while we analyze the content...</p>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Analysis -->
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <div class="card-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3>Sentiment Analysis</h3>
+                            <div class="metric">
+                                <span class="metric-label">Sentiment:</span>
+                                <span class="metric-value" id="sentimentValue">Neutral</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="sentimentBar" style="width: 50%"></div>
+                            </div>
+                            <p class="card-description" id="sentimentDesc">Analyzing emotional tone...</p>
+                        </div>
+
+                        <div class="analysis-card">
+                            <div class="card-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3>Bias Detection</h3>
+                            <div class="metric">
+                                <span class="metric-label">Bias Level:</span>
+                                <span class="metric-value" id="biasValue">Low</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="biasBar" style="width: 30%"></div>
+                            </div>
+                            <p class="card-description" id="biasDesc">Checking for bias indicators...</p>
+                        </div>
+
+                        <div class="analysis-card">
+                            <div class="card-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <h3>Language Patterns</h3>
+                            <div class="metric">
+                                <span class="metric-label">Complexity:</span>
+                                <span class="metric-value" id="complexityValue">Moderate</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="complexityBar" style="width: 50%"></div>
+                            </div>
+                            <p class="card-description" id="languageDesc">Analyzing linguistic patterns...</p>
+                        </div>
+
+                        <div class="analysis-card">
+                            <div class="card-icon">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            <h3>Source Credibility</h3>
+                            <div class="metric">
+                                <span class="metric-label">Rating:</span>
+                                <span class="metric-value" id="sourceValue">Unknown</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="sourceBar" style="width: 0%"></div>
+                            </div>
+                            <p class="card-description" id="sourceDesc">Verifying source reliability...</p>
+                        </div>
+                    </div>
+
+                    <!-- Key Indicators -->
+                    <div class="indicators-section">
+                        <h3>Key Indicators</h3>
+                        <div class="indicators-list" id="indicatorsList">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+
+                    <!-- Detailed Report -->
+                    <div class="detailed-report">
+                        <h3>Detailed Analysis Report</h3>
+                        <div class="report-content" id="reportContent">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i> Download Report
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-share-alt"></i> Share Results
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <i class="fas fa-shield-check"></i>
+                        <span>TruthGuard</span>
+                    </div>
+                    <p>Advanced AI-powered platform dedicated to fighting misinformation and promoting truth in journalism.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="detection.html">Detection</a></li>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Access</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TruthGuard. All rights reserved. | Powered by Advanced Technology</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/detection.js"></script>
+</body>
+</html>
