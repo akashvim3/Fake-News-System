@@ -4,17 +4,27 @@
 const tabBtns = document.querySelectorAll('.tab-btn');
 const tabContents = document.querySelectorAll('.tab-content');
 
-tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        const tabId = btn.getAttribute('data-tab');
+if (tabBtns && tabContents) {
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            try {
+                const tabId = btn.getAttribute('data-tab');
 
-        tabBtns.forEach(b => b.classList.remove('active'));
-        tabContents.forEach(content => content.classList.remove('active'));
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
 
-        btn.classList.add('active');
-        document.getElementById(`${tabId}-tab`).classList.add('active');
+                btn.classList.add('active');
+                const targetTab = document.getElementById(`${tabId}-tab`);
+                if (targetTab) {
+                    targetTab.classList.add('active');
+                }
+            } catch (error) {
+                console.error('Error in tab switching:', error);
+                showNotification('An error occurred while switching tabs.', 'error');
+            }
+        });
     });
-});
+}
 
 // Fake News Detector Class
 class FakeNewsDetector {
@@ -95,13 +105,17 @@ class FakeNewsDetector {
         // Ensure score is between 0 and 100
         score = Math.max(0, Math.min(100, score));
 
+        // Store the original content for download functionality
+        const originalContent = content;
+
         return {
             score: Math.round(score),
             sentiment: sentimentAnalysis,
             bias: biasAnalysis,
             complexity: complexityAnalysis,
             source: sourceAnalysis,
-            indicators: indicators
+            indicators: indicators,
+            originalContent: originalContent
         };
     }
 
@@ -229,7 +243,7 @@ class FakeNewsDetector {
         }
 
         // Check for URLs/links
-        const urlPattern = /https?://(www.)?[-a-zA-Z0-9@:%._+~#=]{1,256}.[a-zA-Z0-9()]{1,6}\b/gi;
+        const urlPattern = /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b/gi;
         const links = content.match(urlPattern);
         if (links && links.length > 0) {
             indicators.push({
@@ -253,7 +267,7 @@ class FakeNewsDetector {
         }
 
         // Check for statistics and numbers
-        const numberPattern = /d+(.d+)?%|d+(.d+)?s*(million|billion|thousand)/gi;
+        const numberPattern = /\d+(\.\d+)?%|\d+(\.\d+)?\s*(million|billion|thousand)/gi;
         const hasStatistics = numberPattern.test(content);
         if (hasStatistics) {
             indicators.push({
@@ -265,7 +279,7 @@ class FakeNewsDetector {
         }
 
         // Check for dates and timeline
-        const datePattern = /\bd{4}\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*s+d{1,2}/gi;
+        const datePattern = /\bd{4}\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+d{1,2}/gi;
         const hasDates = datePattern.test(content);
         if (hasDates) {
             indicators.push({
@@ -404,7 +418,7 @@ class FakeNewsDetector {
         });
 
         // Normalize by text length
-        const wordsCount = text.split(/s+/).length;
+        const wordsCount = text.split(/\s+/).length;
         const biasRatio = (biasCount / wordsCount) * 100;
 
         let level = 'Low';
@@ -430,7 +444,7 @@ class FakeNewsDetector {
             return { level: 'Unknown', score: 0, description: 'Insufficient text' };
         }
 
-        const words = text.split(/s+/).filter(w => w.length > 0);
+        const words = text.split(/\s+/).filter(w => w.length > 0);
         const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
 
         if (words.length === 0 || sentences.length === 0) {
@@ -471,54 +485,71 @@ const newAnalysisBtn = document.getElementById('newAnalysis');
 // Analyze Button Click Handler
 if (analyzeBtn) {
     analyzeBtn.addEventListener('click', () => {
-        const title = document.getElementById('newsTitle').value.trim();
-        const content = document.getElementById('newsContent').value.trim();
-        const source = document.getElementById('newsSource').value.trim();
-        const url = document.getElementById('newsUrl').value.trim();
+        try {
+            const title = document.getElementById('newsTitle')?.value.trim() || '';
+            const content = document.getElementById('newsContent')?.value.trim() || '';
+            const source = document.getElementById('newsSource')?.value.trim() || '';
+            const url = document.getElementById('newsUrl')?.value.trim() || '';
 
-        // Validate inputs
-        if (!title && !url) {
-            alert('Please enter a news headline or URL');
-            return;
-        }
-
-        if (!content && !url) {
-            alert('Please enter news content or URL');
-            return;
-        }
-
-        // Show loading state
-        analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
-        analyzeBtn.disabled = true;
-
-        // Simulate analysis delay
-        setTimeout(() => {
-            const results = detector.analyze(title, content, source);
-
-            if (results) {
-                displayResults(results);
-                resultsSection.style.display = 'block';
-                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else {
-                alert('Unable to analyze. Please provide more information.');
+            // Validate inputs
+            if (!title && !url) {
+                showNotification('Please enter a news headline or URL', 'error');
+                return;
             }
 
-            // Reset button
+            if (!content && !url) {
+                showNotification('Please enter news content or URL', 'error');
+                return;
+            }
+
+            // Show loading state
+            analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            analyzeBtn.disabled = true;
+
+            // Simulate analysis delay
+            setTimeout(() => {
+                try {
+                    const results = detector.analyze(title, content, source);
+
+                    if (results) {
+                        displayResults(results);
+                        resultsSection.style.display = 'block';
+                        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                        showNotification('Unable to analyze. Please provide more information.', 'error');
+                    }
+                } catch (error) {
+                    console.error('Analysis error:', error);
+                    showNotification('An error occurred during analysis. Please try again.', 'error');
+                } finally {
+                    // Reset button
+                    analyzeBtn.innerHTML = '<i class="fas fa-search"></i> Analyze News';
+                    analyzeBtn.disabled = false;
+                }
+            }, 2000);
+        } catch (error) {
+            console.error('Error in analyze button handler:', error);
+            showNotification('An unexpected error occurred. Please try again.', 'error');
             analyzeBtn.innerHTML = '<i class="fas fa-search"></i> Analyze News';
             analyzeBtn.disabled = false;
-        }, 2000);
+        }
     });
 }
 
 // New Analysis Button
 if (newAnalysisBtn) {
     newAnalysisBtn.addEventListener('click', () => {
-        document.getElementById('newsTitle').value = '';
-        document.getElementById('newsContent').value = '';
-        document.getElementById('newsSource').value = '';
-        document.getElementById('newsUrl').value = '';
-        resultsSection.style.display = 'none';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        try {
+            document.getElementById('newsTitle')?.value = '';
+            document.getElementById('newsContent')?.value = '';
+            document.getElementById('newsSource')?.value = '';
+            document.getElementById('newsUrl')?.value = '';
+            resultsSection.style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (error) {
+            console.error('Error in new analysis button:', error);
+            showNotification('An error occurred while resetting the form.', 'error');
+        }
     });
 }
 
@@ -758,6 +789,34 @@ if (urlInput) {
             `;
         } else {
             urlPreview.innerHTML = '<p class="preview-placeholder">URL preview will appear here...</p>';
+        }
+    });
+}
+
+// Add event listeners for action buttons
+const downloadBtn = document.querySelector('.action-buttons .btn-primary');
+const shareBtn = document.querySelector('.action-buttons .btn-secondary');
+
+if (downloadBtn) {
+    downloadBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (typeof window.downloadReport === 'function') {
+            window.downloadReport();
+        } else {
+            console.error('downloadReport function not found');
+            alert('Download function is not available');
+        }
+    });
+}
+
+if (shareBtn) {
+    shareBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (typeof window.shareResults === 'function') {
+            window.shareResults();
+        } else {
+            console.error('shareResults function not found');
+            alert('Share function is not available');
         }
     });
 }

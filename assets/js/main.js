@@ -66,6 +66,24 @@ if (hamburger && navMenu) {
             document.body.style.overflow = '';
         }
     });
+
+    // Create mobile overlay element
+    const mobileOverlay = document.createElement('div');
+    mobileOverlay.className = 'mobile-nav-overlay';
+    document.body.appendChild(mobileOverlay);
+
+    // Toggle overlay when menu is opened/closed
+    hamburger.addEventListener('click', () => {
+        mobileOverlay.style.display = navMenu.classList.contains('active') ? 'block' : 'none';
+    });
+
+    // Close menu when clicking on overlay
+    mobileOverlay.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        hamburger.classList.remove('active');
+        document.body.style.overflow = '';
+        mobileOverlay.style.display = 'none';
+    });
 }
 
 // ===== SMOOTH SCROLLING FOR ANCHOR LINKS =====
